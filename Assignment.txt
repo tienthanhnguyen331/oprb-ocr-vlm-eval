@@ -1,0 +1,57 @@
+Assignment: Evaluating Lightweight Vision-Language and OCR
+Models on Occluded Document Images
+Objective
+This assignment aims to evaluate the text recognition performance and robustness of lightweight
+Vision-Language Models (VLMs) and Optical Character Recognition (OCR) models on docu
+ment images with occlusions. These occlusions may include ink marks, scribbles, stamps, dust,
+and correction marks that partially obscure the original text.
+1 Dataset
+• Dataset: OPRB– Occluded Pages Restoration Benchmark.
+• Evaluation set: Use only the test set, which contains 9,000 document images, including
+6,000 images with text-region occlusions and 3,000 images with non-text-region occlusions.
+• Input images: test/text/img/ and test/nontext/img/.
+• Ground truth: The corresponding annotations in the gt/ folders are used only for perfor
+mance evaluation.
+2 Models
+Students are required to select and evaluate at least 05 lightweight models from the following
+categories:
+• Vision-Language Models (VLMs): Pretrained multimodal models capable of understand
+ing document images and extracting text.
+• OCRModels: Pretrained text recognition models designed to detect and recognize text in
+document images.
+Requirement: All models must be evaluated using their pretrained weights. Training or fine
+tuning on the OPRB test set is not permitted.
+3 Evaluation Metrics
+Students must evaluate model performance using the following metrics:
+• Character Error Rate (CER): Measures the proportion of character-level recognition
+errors.
+• Word Error Rate (WER): Measures the proportion of word-level recognition errors.
+• Precision, Recall, and F1-score: Measure the accuracy and completeness of recognized
+text tokens.
+• Inference Time: Measures the average time required to process a document image.
+1
+Lower CER and WER values indicate better text recognition performance, while higher Preci
+sion, Recall, and F1-scores indicate better recognition accuracy.
+4 Expected Results
+It should be a comparative evaluation report that includes:
+1. Quantitative results: Report the evaluation metrics for each selected model.
+2. Performance comparison: Compare recognition performance on text-region and non-text
+region occlusions.
+3. Robustness analysis: Discuss how different types of occlusions affect model performance.
+4. Qualitative examples: Present examples of correctly and incorrectly recognized text, with
+brief explanations.
+5. Efficiency analysis: Discuss the trade-offs between recognition accuracy, model size, and
+inference time.
+5 Expected Outcome
+The assignment should provide a clear comparison of lightweight VLM and OCR models in
+terms of text recognition accuracy, robustness to occlusions, and computational efficiency.
+Based on the experimental results, students should identify the most suitable models for text
+recognition in partially occluded document images.
+The submission must be a short report (i.e., less than 4 A4 pages in PDF format) including the
+following sections:
+1. Introduction
+2. Dataset Statistics
+3. Model Descriptions
+4. Experimental Results
+5. Conclusion
+Note: See the attached notebook for an illustration of a VLM evaluation

@@ -1,0 +1,31 @@
+# Global experiment configuration. CLI flags override these values.
+
+data:
+  root: data/OPRB            # contains <split>/<subset>/{img,gt,...}
+  split: test                # ONLY the test split is used
+  subsets: [text, nontext]   # 6,000 text-region + 3,000 non-text-region occlusions
+  image_dir: img
+  gt_dir: gt
+  annots_dir: annots         # optional; enables the occluded-token recall metric
+  image_exts: [".jpg", ".jpeg", ".png", ".tif", ".tiff"]
+  # Regex with a named group `type`, applied to the image file stem.
+  # Example: "_(?P<type>stamp|ink|scribble|dust|whitener|correction)"
+  occlusion_type_regex: null
+  # DocBank placeholder tokens removed from the reference text
+  ignore_token_regex: "^##LT\\w+##$"
+
+eval:
+  limit: null        # null = full test set; int = N images PER SUBSET (stratified random)
+  sample_seed: 42
+  warmup: 2          # warm-up inferences before timing starts (not recorded)
+  resume: true       # skip images already in predictions.jsonl
+  device: auto       # auto | cuda | cpu
+
+normalization:       # applied to BOTH reference and prediction before scoring
+  nfkc: true
+  lowercase: true    # matches NORMALIZE_CASE = True in reference notebook
+  remove_punctuation: false
+  collapse_whitespace: true
+
+output:
+  root: outputs      # predictions/, metrics/, results/, figures/, qualitative/, stats/

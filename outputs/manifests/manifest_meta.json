@@ -1,0 +1,82 @@
+{
+  "seed": 42,
+  "full_total": 9000,
+  "tier1": {
+    "path": "D:\\Tai_Lieu_Hoc_Tap\\NLP\\Evaluating_VisionModel_OCR\\outputs\\manifests\\tier1.csv",
+    "n": 1800,
+    "sha256": "aa5a3b74f72e2e4559e491b05f98e34f6ec6bb8d03ce044fdc80153af29f51bc",
+    "by_subset": {
+      "nontext": 600,
+      "text": 1200
+    },
+    "by_stratum": {
+      "nontext|Black_Ink|0.5%": 34,
+      "nontext|Black_Ink|1.0%": 33,
+      "nontext|Black_Ink|2.0%": 33,
+      "nontext|Sim|none": 100,
+      "nontext|Through_Dust|0.5%": 34,
+      "nontext|Through_Dust|1.0%": 33,
+      "nontext|Through_Dust|2.0%": 33,
+      "nontext|Through_Stamp|none": 100,
+      "nontext|White_Burnt|0.5%": 34,
+      "nontext|White_Burnt|1.0%": 33,
+      "nontext|White_Burnt|2.0%": 33,
+      "nontext|White_Whitener|0.5%": 34,
+      "nontext|White_Whitener|1.0%": 33,
+      "nontext|White_Whitener|2.0%": 33,
+      "text|Black_Ink|0.5%": 67,
+      "text|Black_Ink|1.0%": 67,
+      "text|Black_Ink|2.0%": 66,
+      "text|Sim|none": 200,
+      "text|Through_Dust|0.5%": 67,
+      "text|Through_Dust|1.0%": 67,
+      "text|Through_Dust|2.0%": 66,
+      "text|Through_Stamp|none": 200,
+      "text|White_Burnt|0.5%": 67,
+      "text|White_Burnt|1.0%": 67,
+      "text|White_Burnt|2.0%": 66,
+      "text|White_Whitener|0.5%": 67,
+      "text|White_Whitener|1.0%": 67,
+      "text|White_Whitener|2.0%": 66
+    }
+  },
+  "latency": {
+    "path": "D:\\Tai_Lieu_Hoc_Tap\\NLP\\Evaluating_VisionModel_OCR\\outputs\\manifests\\latency.csv",
+    "n": 100,
+    "sha256": "d23ca9761222e3b65a6ba951ae0bd6ed85a45155879a747d6928cc407af759fd",
+    "by_subset": {
+      "nontext": 50,
+      "text": 50
+    }
+  },
+  "post_strat_weights": {
+    "nontext|Black_Ink|0.5%": 0.9588235294117647,
+    "nontext|Black_Ink|1.0%": 1.1818181818181819,
+    "nontext|Black_Ink|2.0%": 1.084848484848485,
+    "nontext|Sim|none": 0.8460000000000001,
+    "nontext|Through_Dust|0.5%": 1.0823529411764707,
+    "nontext|Through_Dust|1.0%": 1.0909090909090908,
+    "nontext|Through_Dust|2.0%": 1.0484848484848486,
+    "nontext|Through_Stamp|none": 0.8580000000000001,
+    "nontext|White_Burnt|0.5%": 1.0058823529411764,
+    "nontext|White_Burnt|1.0%": 1.1151515151515152,
+    "nontext|White_Burnt|2.0%": 1.103030303030303,
+    "nontext|White_Whitener|0.5%": 0.9823529411764705,
+    "nontext|White_Whitener|1.0%": 1.1757575757575758,
+    "nontext|White_Whitener|2.0%": 1.0666666666666667,
+    "text|Black_Ink|0.5%": 1.0029850746268658,
+    "text|Black_Ink|1.0%": 1.0089552238805972,
+    "text|Black_Ink|2.0%": 0.9878787878787879,
+    "text|Sim|none": 1.0,
+    "text|Through_Dust|0.5%": 0.9134328358208956,
+    "text|Through_Dust|1.0%": 1.0298507462686568,
+    "text|Through_Dust|2.0%": 1.0575757575757576,
+    "text|Through_Stamp|none": 1.0,
+    "text|White_Burnt|0.5%": 0.9343283582089552,
+    "text|White_Burnt|1.0%": 0.9671641791044776,
+    "text|White_Burnt|2.0%": 1.0999999999999999,
+    "text|White_Whitener|0.5%": 0.9582089552238806,
+    "text|White_Whitener|1.0%": 1.065671641791045,
+    "text|White_Whitener|2.0%": 0.9757575757575757
+  }
+}

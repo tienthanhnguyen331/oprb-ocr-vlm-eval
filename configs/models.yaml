@@ -1,0 +1,84 @@
+# Model zoo. The key is the model name used on the CLI (`--model <key>`).
+#   type      -> implementation registered in src/models/ (see src/models/__init__.py)
+#   family    -> "ocr" or "vlm" (used for grouping in tables and plots)
+#   params_m  -> parameter count in millions, used only if it can't be counted at runtime
+# Any other key is passed to the model class constructor.
+#
+# The assignment needs >= 5 lightweight models. Pick a subset with --model a --model b ...
+
+# ============================== OCR models ==================================
+tesseract:
+  type: tesseract
+  family: ocr
+  params_m: null          # LSTM engine; not a torch model
+  lang: eng
+  oem: 1                  # 1 = LSTM only
+  psm: 3                  # 3 = fully automatic page segmentation
+  tesseract_cmd: null     # Windows e.g. "C:/Program Files/Tesseract-OCR/tesseract.exe"
+
+easyocr:
+  type: easyocr
+  family: ocr
+  langs: [en]
+
+paddleocr:
+  type: paddleocr
+  family: ocr
+  params_m: null          # fill in manually from the PP-OCR model card
+  lang: en
+  init_kwargs: {}         # extra kwargs for paddleocr.PaddleOCR(...)
+
+doctr:
+  type: doctr
+  family: ocr
+  det_arch: db_resnet50
+  reco_arch: crnn_vgg16_bn
+
+# =========================== Vision-Language Models ==========================
+got-ocr2:
+  type: got_ocr2
+  family: vlm
+  model_id: stepfun-ai/GOT-OCR-2.0-hf     # ~580M
+  dtype: bfloat16                         # auto-falls back to float16 on T4 (SM < 8.0)
+  max_new_tokens: 2048                    # aligned with other VLMs; avoids 4096-token loops
+  processor_call_kwargs: {}               # e.g. {crop_to_patches: true, max_patches: 6}
+
+florence2-base:
+  type: florence2
+  family: vlm
+  model_id: microsoft/Florence-2-base     # ~230M
+  dtype: float16
+  task: "<OCR>"                           # or "<OCR_WITH_REGION>" (gives line order)
+  max_new_tokens: 1024
+  num_beams: 1                            # greedy decoding (consistent across all VLMs)
+  trust_remote_code: true
+
+smolvlm-500m:
+  type: hf_vlm
+  family: vlm
+  model_id: HuggingFaceTB/SmolVLM-500M-Instruct
+  dtype: bfloat16                         # auto-falls back to float16 on T4 (SM < 8.0)
+  max_new_tokens: 2048
+  processor_kwargs: {}                    # e.g. {size: {longest_edge: 1536}}
+
+qwen2-vl-2b:
+  type: hf_vlm
+  family: vlm
+  model_id: Qwen/Qwen2-VL-2B-Instruct
+  dtype: bfloat16                         # run on L4/A100 (SM >= 8.0)
+  attn_implementation: sdpa
+  max_new_tokens: 2048
+  processor_kwargs:
+    min_pixels: 200704                    # 256 * 28 * 28
+    max_pixels: 1003520                   # 1280 * 28 * 28
+
+qwen2.5-vl-3b:
+  type: hf_vlm
+  family: vlm
+  model_id: Qwen/Qwen2.5-VL-3B-Instruct
+  dtype: bfloat16                         # run on L4/A100 (SM >= 8.0)
+  attn_implementation: sdpa
+  max_new_tokens: 2048
+  processor_kwargs:
+    min_pixels: 200704
+    max_pixels: 1003520

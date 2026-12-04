@@ -1,0 +1,92 @@
+% Short report (< 4 A4 pages). Build: latexmk -pdf main.tex  (or upload to Overleaf)
+% Tables are generated in ../outputs/results/*.tex and figures in ../outputs/figures/.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{subcaption}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\graphicspath{{../outputs/figures/}{../outputs/stats/}{../outputs/qualitative/}}
+
+\title{Evaluating Lightweight Vision-Language and OCR Models\\on Occluded Document Images}
+\author{\todo{Student name(s), ID(s)}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\todo{2--3 sentences: task, models, dataset (OPRB test set, 9{,}000 pages), main finding.}
+\end{abstract}
+
+%------------------------------------------------------------------------------
+\section{Introduction}
+\todo{Motivation: real-world documents carry stamps, ink, scribbles, dust and correction marks
+that hide text. Goal: compare the accuracy, robustness and efficiency of lightweight OCR engines
+and VLMs, using pretrained weights only (no fine-tuning). Contributions in 2--3 bullets.}
+
+%------------------------------------------------------------------------------
+\section{Dataset Statistics}
+We use only the test split of OPRB~\cite{oprb}, which is built on DocBank~\cite{docbank}:
+6{,}000 pages with occlusions on text regions and 3{,}000 pages with occlusions on
+non-text regions. The \texttt{gt/} token annotations are used only for scoring.
+% Paste outputs/stats/dataset_stats.md here as a table
+\todo{Table: \#images, tokens/page, chars/page, image size per subset; occlusion types.}
+% \begin{figure}[t]\centering\includegraphics[width=.6\linewidth]{tokens_per_page.png}
+% \caption{Distribution of ground-truth tokens per page.}\end{figure}
+
+%------------------------------------------------------------------------------
+\section{Model Descriptions}
+\todo{One short paragraph per model (architecture, parameters, input resolution, prompt).}
+\begin{itemize}\setlength\itemsep{0pt}
+  \item \textbf{OCR:} Tesseract~\cite{tesseract}, EasyOCR~\cite{easyocr},
+        PaddleOCR (PP-OCR)~\cite{ppocr}, docTR~\cite{doctr}.
+  \item \textbf{VLM:} GOT-OCR2.0~\cite{gotocr}, Florence-2~\cite{florence2},
+        SmolVLM~\cite{smolvlm}, Qwen2.5-VL~\cite{qwen25vl}.
+\end{itemize}
+\paragraph{Protocol.} All models use pretrained weights. VLMs use greedy decoding and the same
+transcription prompt. Text is NFKC-normalised and whitespace is collapsed before scoring. CER and
+WER are computed at corpus level (micro). Token P/R/F1 use multiset matching, so they do not
+depend on reading order. Time is the mean wall-clock time per page on \todo{GPU model},
+after warm-up.
+
+%------------------------------------------------------------------------------
+\section{Experimental Results}
+\subsection{Quantitative results}
+% \input{../outputs/results/results_overall.tex}
+\todo{Insert Table~\ref{tab:overall} and discuss.}
+
+\subsection{Text-region vs.\ non-text-region occlusion}
+% \input{../outputs/results/results_by_subset.tex}
+% \begin{figure}[t]\centering\includegraphics[width=\linewidth]{cer_wer_by_subset.png}
+% \caption{CER/WER on text vs.\ non-text occlusions.}\label{fig:subset}\end{figure}
+\todo{How much does performance drop when the occlusion covers text?}
+
+\subsection{Robustness analysis}
+\todo{Effect of each occlusion type (stamp, ink, scribble, dust, correction); typical
+failure modes: deletions under dark ink, hallucinated characters from scribbles, VLM
+``restoring'' hidden words from context, generation loops, truncation.}
+
+\subsection{Qualitative examples}
+\todo{1--2 correct and 1--2 incorrect examples from outputs/qualitative/, with brief explanations.}
+
+\subsection{Efficiency analysis}
+% \begin{figure}[t]\centering\includegraphics[width=.55\linewidth]{accuracy_vs_time.png}
+% \caption{Accuracy vs.\ inference time; bubble size = \#parameters.}\label{fig:eff}\end{figure}
+\todo{Trade-offs between accuracy, model size, inference time and GPU memory.}
+
+%------------------------------------------------------------------------------
+\section{Conclusion}
+\todo{Which model(s) are most suitable for partially occluded documents and why; limitations
+(reading order, subset size, hardware); future work.}
+
+\small
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

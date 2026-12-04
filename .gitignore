@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Dataset (large, do not commit)
+data/*
+!data/README.md
+!data/download_data.py
+
+# Experiment outputs (predictions, metrics, figures)
+outputs/*
+!outputs/.gitkeep
+!outputs/manifests/
+!outputs/manifests/*
+
+# Model caches
+.cache/
+hf_cache/
+*.safetensors
+*.bin
+*.pt
+
+# LaTeX build artifacts
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg
+report/*.synctex.gz
+report/*.fdb_latexmk
+report/*.fls
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
